@@ -1,0 +1,97 @@
+1) What is Docker?
+    Docker is a virtualization software, that makes developing making software application so easy
+    Docker does that by packaging all the code, dependecies, runtime and environment configuration
+    in something called containers that can easily be shared and disturpute.
+2) before containers and Docker
+    each developer needed to install and configure all services directly
+    on their OS on their local machine and of course they need to do alot of steps of installation and every OS different
+    installation method
+3) After Docker, Development process with containers
+    No need to install any of the services directly in ur OS
+    each service in its own container
+    same docker command for all services for each container
+    also with Docker you can have different versions of same app
+    running without conflict
+4) Docker vs VM
+   to know difference you need to know,
+   How an OS is made up?
+     its made up of OS kernal and application layer
+     Kernal is what communicates with hardware
+     components
+     middle man of the application layer and hardware
+    Both are virtualization tools
+    but Docker virtualizes the application Layer
+    (it contains the application layer) and it uses
+    the kernal of the host
+    and vm virtualizes the application layer and
+    OS kernal it boots up its own
+    Docker Image size is much smaller
+    so docker is just couple of MB size
+    while the vm can be couple of GB
+    which means you can start and run containers
+    much faster
+5) difference between images and containers
+    images are like the template or class, we know what is the components or inside the container
+    where the container are the instance of the image, the running one the we can stop or pause as
+    well.
+    you can run multiple container, from one image.
+6) commands
+    to get a list of docker images 
+        "docker images"
+    to get a list of containers
+        "docker ps"
+    to download image from dockerhub we
+        "docker pull <image>"
+    "to run the image"
+        "docker run <image> or <image:version>"
+    "to run image from container but detach from container"
+        "docker run -d <image> or <image:version>"
+    "to see the detach container with container id"
+      "docker log <id>"
+    "to stop the running container"
+        "Docker stop <id>"
+    to run detach container and bind it its own port with localhost"
+        "Docker run -d -p <localhost port:container port> <image:version>
+    to see all containers not just running ones"
+        "docker ps -a"
+    "restart cotainer after stoping"
+        "Docker start <id>"
+    "How to run detach name the container and bind it 
+         "Docker run --name <name> -d -p <localhost port:container port> <image:version>"
+    "to see the detach container with container by name"
+        "docker log <name>"
+    "command to build an Image of that DockerFile"
+        "docker build -t <name> <docker pwd> (name and -t flag is optional)
+    
+7) we get contaners by running images but how do we
+    get Images?
+        through ready docker registeries online
+            they are a storage and distirbution
+            system for Docker images.
+        Biggest docker Registry called Docker Hub
+8) how can we access the conatiner
+    we cant if its running in the closed
+    network we need to expose the container
+    into our local network.
+    note: each contaner runs on a default
+    port. we basically bind both default container port
+    and localhost port 
+9) private docker registeration
+    they are not in docker hub, every company has its own
+    you can upload ur private in dockerhub you can download it public
+10) How to create a custom Docker Image for an application
+        you need to create a defination and that defination is in DockerFile
+        DockerFile is a text document that contains commands to assemble an image
+        and then docker can then build an image by reading those instructions
+    
+11) DockerFile: The name of DockerFile(similar to MakeFile) example
+        FROM: node:19-alpine // parent image 
+        COPY package.json /app/ // copy file basically app layer... copies file  into our app (container)
+        COPY src /app/ // this time copying the whole directory
+
+        WORKDIR /app \\ equavilant to cd
+
+        RUN npm install // its a command
+
+        CMD ["node", "server.js] // last Dockerfile and starts the application 
+

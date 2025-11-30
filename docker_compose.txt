@@ -1,0 +1,63 @@
+1) What is Docker Compose?
+    every service is in a different container, and All this containers
+    should be running together because they depend on each other
+    basically set containers that run certain services 
+    "so basically Docker compose let you define and run multiple 
+    services that belong together in one isolated environment"
+
+2) without the docker composer?
+    First you need to create a network so that they can 
+    commands 
+        "docker network create <name>"
+        to see the networks
+        "docker network ls"
+    then run -detach containers separatly
+    its simple if only 2 but it gets complicated and a lot of 
+    commands if a lot of containers there
+    even if you succeed if you want to stop them, thats too much
+    work as well.
+
+3) Docker compose value ?
+    docker container value is that its easier to manae multiple containers
+4) usage of docker compose?
+    all the configuration of docker compose is in a yaml file
+   and in a single command you create and start all the services
+    from your configuration
+5) What the Yaml file example!
+    version: '3.1' //version of docker compose
+    services:  // is an atribute where you can list all containers
+                or services you want to run
+ //    mangodb: (container name)
+            image: mango
+            ports:
+                -<host>:<container port>
+            environment:
+                <list of environment variables>
+            
+            environment:
+        mango-express:
+        another-service:
+    
+    commands:
+        "stop multiple containers"
+            docker stop <id> <id> <..>
+        "to delete containers"
+            docker rm <id> <id> <..>
+        "to remove network"
+            docker network rm <name>
+        "command for running and starting all docker-compose"
+            docker-compose -f mango-services.yaml up
+        "running docker compose in detach mode"
+            docker-compose -f mango-services.yaml up -d
+        "If you want to stop all"
+            docker-compose -f mango-services.yaml down
+        "run and five name to the project"
+            docker-compose --project_name <name> -f mango-services.yaml up -d
+
+6) to make one container start running after the one other
+        so we write in the yaml file (example)
+    depends_on:
+        - "mangodb"
+7) When you remove the container, all data is gone
+    unless you configure the volume
+    but if you stop and you restart, they will still have the data

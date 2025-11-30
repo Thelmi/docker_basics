@@ -1,0 +1,4 @@
+1) problem
+    containers are not presistent that why volumes are used 
+    for presistents
+
